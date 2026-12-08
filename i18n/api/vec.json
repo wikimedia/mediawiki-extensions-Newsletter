@@ -1,0 +1,23 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-newslettersubscribe-summary": "Iscrivite o descrivite da un boletin.",
+	"apihelp-newslettersubscribe-param-id": "ID del boletin pal cuałe se ga da canbiar l’iscrision.",
+	"apihelp-newslettersubscribe-param-do": "Asion da far. Ła dovarìa èsar <kbd>subscribe</kbd> o <kbd>unsubscribe</kbd>.",
+	"apihelp-newslettersubscribe-example-1": "Iscrivite al boletin co ID 1.",
+	"apihelp-newslettersubscribe-example-2": "Descrivite dal boletin co ID 2.",
+	"apihelp-newslettermanage-summary": "Jesti un boletin.",
+	"apihelp-newslettermanage-param-id": "ID del boletin da jestir.",
+	"apihelp-newslettermanage-param-do": "Asion da far. Ła dovarìa èsar <kbd>addpublisher</kbd> o <kbd>removepublisher</kbd>.",
+	"apihelp-newslettermanage-param-publisher": "ID utensa del pubłegador da jestir.",
+	"apihelp-newslettermanage-example-1": "Zonta un pubłegador co ID utensa 3 al boletin co ID 1.",
+	"apihelp-newslettermanage-example-2": "Cava via el pubłegador co ID utensa 5 dal boletin co ID 2.",
+	"newsletter-api-error-notfound": "El boletin no’l eziste",
+	"newsletter-api-error-nopermissions": "No te ghe el permesso de jestir sto boletin.",
+	"newsletter-api-error-nocreate": "No te ghe el permesso de crear boletini.",
+	"newsletter-api-error-invalidpublisher-registered": "El pubłegador no’l xe na utensa rejestrà.",
+	"newsletter-api-error-subscribe-notloggedin": "Te ghe da far l’aceso par iscrìvarte ai boletini."
+}
