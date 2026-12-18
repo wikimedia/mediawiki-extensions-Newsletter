@@ -1,8 +1,11 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"newsletter-list-search-none-found": "کوئی خبرنامہ تہاݙی استفسار نال کائنی ملدا۔",
+	"echo-category-title-newsletter": "خبر نامے",
 	"newsletter-notification-link-text-unsubscribe-newsletter": "اݨ سبسکرائب کرو"
 }
