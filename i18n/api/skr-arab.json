@@ -1,0 +1,23 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-newslettersubscribe-summary": "نیوز لیٹر دی رکنیت گھنو یا ختم کرو۔",
+	"apihelp-newslettersubscribe-param-id": "او نیوز لیٹر دی آئی ڈی جیندے کیتے رکنیت بدلݨی چاہیدی ہے۔",
+	"apihelp-newslettersubscribe-param-do": "کرݨ آلا عمل۔ یا <kbd>subscribe</kbd> یا <kbd>unsubscribe</kbd> ہووݨا چاہیدا ہے۔",
+	"apihelp-newslettersubscribe-example-1": "آئی ڈی 1 آلے نیوز لیٹر دی رکنیت گھنو۔",
+	"apihelp-newslettersubscribe-example-2": "آئی ڈی 2 آلے نیوز لیٹر دی رکنیت ختم کرو۔",
+	"apihelp-newslettermanage-summary": "نیوز لیٹر دا انتظام کرو۔",
+	"apihelp-newslettermanage-param-id": "انتظام کرݨ آلے نیوز لیٹر دی آئی ڈی۔",
+	"apihelp-newslettermanage-param-do": "کرݨ آلا عمل۔ یا <kbd>addpublisher</kbd> یا <kbd>removepublisher</kbd> ہووݨا چاہیدا ہے۔",
+	"apihelp-newslettermanage-param-publisher": "انتظام کرݨ آلے ناشر دی صارف آئی ڈی۔",
+	"apihelp-newslettermanage-example-1": "صارف آئی ڈی 3 آلے ناشر کوں آئی ڈی 1 آلے نیوز لیٹر وچ شامل کرو۔",
+	"apihelp-newslettermanage-example-2": "صارف آئی ڈی 5 آلے ناشر کوں آئی ڈی 2 آلے نیوز لیٹر توں ہٹائو۔",
+	"newsletter-api-error-notfound": "نیوز لیٹر موجود کائنی",
+	"newsletter-api-error-nopermissions": "تہاکوں ایں نیوز لیٹر دا انتظام کرݨ دی اجازت کائنی۔",
+	"newsletter-api-error-nocreate": "تہاکوں نیوز لیٹر بݨاوݨ دی اجازت کائنی۔",
+	"newsletter-api-error-invalidpublisher-registered": "ناشر رجسٹرڈ صارف کائنی۔",
+	"newsletter-api-error-subscribe-notloggedin": "نیوز لیٹراں دی رکنیت گھنݨ کیتے تہاکوں لاگ ان ہووݨا ہوسی۔"
+}
