@@ -59,7 +59,6 @@
 	"newsletter-announce-success": "A new issue of \"$1\" has been announced to $2 {{PLURAL:$2|subscriber|subscribers}}.",
 	"newsletter-announce-invalid-page": "Please enter a valid title for the issue page.",
 	"newsletter-announce-nonexistent-page": "The provided issue page does not exist. Please enter an existing page.",
-	"newsletter-announce-failure": "A new issue could not be announced. Please try again.",
 	"newsletter-manage": "Manage \"$1\" newsletter",
 	"newsletter-manage-publishers": "Publishers:",
 	"newsletter-manage-name": "Newsletter name:",

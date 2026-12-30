@@ -195,8 +195,6 @@ class NewsletterStore {
 	 * @param Title $title
 	 * @param User $publisher
 	 * @param string $summary
-	 *
-	 * @return bool
 	 */
 	public function addNewsletterIssue(
 		Newsletter $newsletter,
@@ -204,11 +202,7 @@ class NewsletterStore {
 		User $publisher,
 		$summary
 	) {
-		$success = $this->db->addNewsletterIssue( $newsletter, $title, $publisher );
-		if ( $success ) {
-			$this->logger->logNewIssue( $publisher, $newsletter, $title, $success, $summary );
-		}
-		return (bool)$success;
+		$this->logger->logNewIssue( $publisher, $newsletter, $title, $summary );
 	}
 
 }

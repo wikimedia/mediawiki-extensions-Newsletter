@@ -22,15 +22,6 @@ CREATE INDEX nl_active_subscriber_name ON /*_*/nl_newsletters (
 );
 
 
-CREATE TABLE /*_*/nl_issues (
-  nli_issue_id INTEGER UNSIGNED NOT NULL,
-  nli_newsletter_id INTEGER NOT NULL,
-  nli_page_id INTEGER NOT NULL,
-  nli_publisher_id INTEGER NOT NULL,
-  PRIMARY KEY(nli_newsletter_id, nli_issue_id)
-);
-
-
 CREATE TABLE /*_*/nl_subscriptions (
   nls_newsletter_id INTEGER NOT NULL,
   nls_subscriber_id INTEGER NOT NULL,

@@ -19,5 +19,6 @@ class SchemaHooks implements LoadExtensionSchemaUpdatesHook {
 		$updater->addExtensionTable( 'nl_newsletters', __DIR__ . '/../sql/' . $type . '/tables-generated.sql' );
 		$updater->modifyExtensionTable( 'nl_newsletters',
 			__DIR__ . '/../sql/' . $type . '/patch-drop-unique-indices.sql' );
+		$updater->dropExtensionTable( 'nl_issues' );
 	}
 }

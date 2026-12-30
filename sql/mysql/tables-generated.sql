@@ -19,15 +19,6 @@ CREATE TABLE /*_*/nl_newsletters (
 ) /*$wgDBTableOptions*/;
 
 
-CREATE TABLE /*_*/nl_issues (
-  nli_issue_id INT UNSIGNED NOT NULL,
-  nli_newsletter_id INT NOT NULL,
-  nli_page_id INT NOT NULL,
-  nli_publisher_id INT NOT NULL,
-  PRIMARY KEY(nli_newsletter_id, nli_issue_id)
-) /*$wgDBTableOptions*/;
-
-
 CREATE TABLE /*_*/nl_subscriptions (
   nls_newsletter_id INT NOT NULL,
   nls_subscriber_id INT NOT NULL,

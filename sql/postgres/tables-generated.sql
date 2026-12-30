@@ -23,15 +23,6 @@ CREATE INDEX nl_active_subscriber_name ON nl_newsletters (
 );
 
 
-CREATE TABLE nl_issues (
-  nli_issue_id INT NOT NULL,
-  nli_newsletter_id INT NOT NULL,
-  nli_page_id INT NOT NULL,
-  nli_publisher_id INT NOT NULL,
-  PRIMARY KEY(nli_newsletter_id, nli_issue_id)
-);
-
-
 CREATE TABLE nl_subscriptions (
   nls_newsletter_id INT NOT NULL,
   nls_subscriber_id INT NOT NULL,

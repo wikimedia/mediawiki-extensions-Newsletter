@@ -3,13 +3,10 @@
 namespace MediaWiki\Extension\Newsletter;
 
 use MediaWiki\MediaWikiServices;
-use MediaWiki\Title\Title;
-use MediaWiki\User\User;
 use stdClass;
 use Wikimedia\Rdbms\DBQueryError;
 use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\IResultWrapper;
-use Wikimedia\Rdbms\SelectQueryBuilder;
 
 /**
  * @license GPL-2.0-or-later
@@ -410,53 +407,6 @@ class NewsletterDb {
 			$row->nl_desc,
 			$row->nl_main_page_id
 		);
-	}
-
-	/**
-	 * @param Newsletter $newsletter
-	 * @param Title $title
-	 * @param User $publisher
-	 * @return bool|int the id of the issue added, false on failure
-	 */
-	public function addNewsletterIssue( Newsletter $newsletter, Title $title, User $publisher ) {
-		// Note: the writeDb is used as this is used in the next insert
-		$dbw = $this->dbProvider->getPrimaryDatabase();
-		$dbw->startAtomic( __METHOD__ );
-
-		$dbw->newSelectQueryBuilder()
-			->table( 'nl_newsletters' )
-			->conds( [ 'nl_id' => $newsletter->getId() ] )
-			->forUpdate()
-			->caller( __METHOD__ )
-			->acquireRowLocks();
-		$lastIssueId = (int)$dbw->newSelectQueryBuilder()
-			->select( 'nli_issue_id' )
-			->from( 'nl_issues' )
-			->where( [ 'nli_newsletter_id' => $newsletter->getId() ] )
-			->orderBy( 'nli_issue_id', SelectQueryBuilder::SORT_DESC )
-			->forUpdate()
-			->caller( __METHOD__ )
-			->fetchField();
-		$nextIssueId = $lastIssueId + 1;
-
-		try {
-			$dbw->newInsertQueryBuilder()
-				->insertInto( 'nl_issues' )
-				->row( [
-					'nli_issue_id' => $nextIssueId,
-					'nli_page_id' => $title->getArticleID(),
-					'nli_newsletter_id' => $newsletter->getId(),
-					'nli_publisher_id' => $publisher->getId(),
-				] )
-				->caller( __METHOD__ )
-				->execute();
-			$dbw->endAtomic( __METHOD__ );
-		} catch ( DBQueryError ) {
-			$dbw->rollback( __METHOD__ );
-			return false;
-		}
-
-		return $nextIssueId;
 	}
 
 }

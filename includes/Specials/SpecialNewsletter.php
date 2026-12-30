@@ -362,8 +362,8 @@ class SpecialNewsletter extends UnlistedSpecialPage {
 	}
 
 	/**
-	 * Submit callback for the announce form (validate, add to issues table and create
-	 * Echo event). This assumes that permissions check etc has been done already.
+	 * Submit callback for the announce form (validate and create Echo event).
+	 * This assumes that permissions check etc has been done already.
 	 * The method is only called if the Echo extension is installed.
 	 *
 	 * @param array $data
@@ -405,14 +405,9 @@ class SpecialNewsletter extends UnlistedSpecialPage {
 
 		$summary = trim( $data['summary'] );
 
-		// Everything seems okay. Let's try to do it for real now.
+		// Everything seems okay. Let's do it for real now.
 		$store = NewsletterStore::getDefaultInstance();
-		$success = $store->addNewsletterIssue( $this->newsletter, $title, $user, $summary );
-
-		if ( !$success ) {
-			// DB insert failed. :( so don't create an Echo event and stop from here
-			return Status::newFatal( 'newsletter-announce-failure' );
-		}
+		$store->addNewsletterIssue( $this->newsletter, $title, $user, $summary );
 
 		$this->notificationService->notify(
 			new WikiNotification( 'newsletter-announce', $title, $user, [

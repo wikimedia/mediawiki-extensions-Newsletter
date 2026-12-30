@@ -58,34 +58,6 @@
 		"pk": [ "nl_id" ]
 	},
 	{
-		"name": "nl_issues",
-		"columns": [
-			{
-				"name": "nli_issue_id",
-				"type": "integer",
-				"options": { "notnull": true, "unsigned": true }
-			},
-			{
-				"name": "nli_newsletter_id",
-				"comment": "Foreign key referenced from nl_newsletters",
-				"type": "integer",
-				"options": { "notnull": false }
-			},
-			{
-				"name": "nli_page_id",
-				"type": "integer",
-				"options": { "notnull": true }
-			},
-			{
-				"name": "nli_publisher_id",
-				"type": "integer",
-				"options": { "notnull": true }
-			}
-		],
-		"indexes": [],
-		"pk": [ "nli_newsletter_id", "nli_issue_id" ]
-	},
-	{
 		"name": "nl_subscriptions",
 		"columns": [
 			{

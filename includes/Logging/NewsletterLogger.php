@@ -54,14 +54,12 @@ class NewsletterLogger {
 	 * @param User $publisher
 	 * @param Newsletter $newsletter
 	 * @param Title $issueTitle
-	 * @param int $issueId
 	 * @param string $comment
 	 */
 	public function logNewIssue(
 		User $publisher,
 		Newsletter $newsletter,
 		Title $issueTitle,
-		$issueId,
 		$comment
 	) {
 		$log = new ManualLogEntry( 'newsletter', 'issue-added' );
@@ -69,7 +67,6 @@ class NewsletterLogger {
 		$log->setTarget( SpecialPage::getTitleFor( 'Newsletter', (string)$newsletter->getId() ) );
 		$log->setParameters( [
 			'4:newsletter-link:nl_id' => "{$newsletter->getId()}:{$newsletter->getName()}",
-			'5::nli_issue_id' => $issueId,
 			'6::nl_issue_title' => $issueTitle->getFullText()
 		] );
 		$log->setComment( $comment );
