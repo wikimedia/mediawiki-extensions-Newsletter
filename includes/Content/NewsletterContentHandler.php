@@ -133,6 +133,7 @@ class NewsletterContentHandler extends JsonContentHandler {
 		$parserOutput->addModuleStyles( [ 'ext.newsletter.newsletter.styles' ] );
 
 		if ( $generateHtml ) {
+			$pageLanguage = $title->getPageLanguage();
 			$text = $title->getText();
 			$newsletter = Newsletter::newFromName( $text );
 
@@ -145,10 +146,18 @@ class NewsletterContentHandler extends JsonContentHandler {
 				'description' => [
 					'type' => 'info',
 					'label-message' => 'newsletter-view-description',
-					'default' => $content->getDescription(),
+					'default' => Html::element(
+						'div',
+						[
+							'lang' => $pageLanguage->getHtmlCode(),
+							'dir' => $pageLanguage->getDir(),
+						],
+						$content->getDescription()
+					),
 					'cssclass' => 'newsletter-headered-element',
 					'rows' => 6,
 					'readonly' => true,
+					'raw' => true,
 				],
 				'mainpage' => [
 					'type' => 'info',
