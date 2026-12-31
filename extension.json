@@ -48,7 +48,14 @@
 				"ConnectionProvider"
 			]
 		},
-		"Newsletters": "MediaWiki\\Extension\\Newsletter\\Specials\\SpecialNewsletters",
+		"Newsletters": {
+			"class": "MediaWiki\\Extension\\Newsletter\\Specials\\SpecialNewsletters",
+			"services": [
+				"ConnectionProvider",
+				"ContentLanguage",
+				"LinkRenderer"
+			]
+		},
 		"Newsletter": {
 			"class": "MediaWiki\\Extension\\Newsletter\\Specials\\SpecialNewsletter",
 			"services": [

@@ -4,8 +4,11 @@ namespace MediaWiki\Extension\Newsletter\Specials;
 
 use MediaWiki\Extension\Newsletter\Specials\Pagers\NewsletterTablePager;
 use MediaWiki\HTMLForm\HTMLForm;
+use MediaWiki\Language\Language;
+use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\SpecialPage\SpecialPage;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 /**
  * Implements Special:Newsletter which lists all the newsletters on the wiki.
@@ -22,7 +25,11 @@ class SpecialNewsletters extends SpecialPage {
 	 */
 	private $option;
 
-	public function __construct() {
+	public function __construct(
+		private readonly IConnectionProvider $dbProvider,
+		private readonly Language $contentLanguage,
+		private readonly LinkRenderer $linkRenderer,
+	) {
 		parent::__construct( 'Newsletters' );
 	}
 
@@ -75,7 +82,12 @@ class SpecialNewsletters extends SpecialPage {
 			$introMessage = 'newsletter-list-intro';
 		}
 
-		$pager = new NewsletterTablePager();
+		$pager = new NewsletterTablePager(
+			$this->getContext(),
+			$this->dbProvider,
+			$this->contentLanguage,
+			$this->linkRenderer,
+		);
 		$pager->setUserOption( $this->option );
 		if ( $pager->getNumRows() ) {
 			$out->addWikiMsg( $introMessage );

@@ -6,11 +6,12 @@ use MediaWiki\Context\IContextSource;
 use MediaWiki\Extension\Newsletter\Newsletter;
 use MediaWiki\Extension\Newsletter\Specials\SpecialNewsletter;
 use MediaWiki\Html\Html;
-use MediaWiki\MediaWikiServices;
+use MediaWiki\Language\Language;
+use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\Pager\TablePager;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\Title\Title;
-use Wikimedia\Rdbms\IDatabase;
+use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\SelectQueryBuilder;
 
 /**
@@ -40,14 +41,17 @@ class NewsletterTablePager extends TablePager {
 	/** @var Newsletter[] */
 	private $newslettersArray;
 
-	public function __construct( ?IContextSource $context = null, ?IDatabase $readDb = null ) {
-		if ( $readDb !== null ) {
-			$this->mDb = $readDb;
-		}
+	public function __construct(
+		IContextSource $context,
+		IConnectionProvider $dbProvider,
+		private readonly Language $contentLanguage,
+		private readonly LinkRenderer $linkRenderer,
+	) {
+		$this->mDb = $dbProvider->getReplicaDatabase();
 		// Because we mIndexField is not unique
 		// we need the last one.
 		$this->setIncludeOffset( true );
-		parent::__construct( $context );
+		parent::__construct( $context, $linkRenderer );
 	}
 
 	/** @inheritDoc */
@@ -307,33 +311,30 @@ class NewsletterTablePager extends TablePager {
 
 	/** @inheritDoc */
 	public function formatValue( $field, $value ) {
-		$services = MediaWikiServices::getInstance();
-		$linkRenderer = $services->getLinkRenderer();
-		$contLang = $services->getContentLanguage();
 		$id = $this->mCurrentRow->nl_id;
 		$newsletter = $this->newslettersArray[(int)$id];
 		switch ( $field ) {
 			case 'nl_name':
 				$title = Title::makeTitleSafe( NS_NEWSLETTER, $newsletter->getName() );
 				if ( $title ) {
-					return $linkRenderer->makeKnownLink( $title, $value );
+					return $this->linkRenderer->makeKnownLink( $title, $value );
 				} else {
 					return htmlspecialchars( $value );
 				}
 			case 'nl_desc':
-				return htmlspecialchars( $contLang->truncateForVisual( $value, 644 ) );
+				return htmlspecialchars( $this->contentLanguage->truncateForVisual( $value, 644 ) );
 			case 'subscriber_count':
 				return Html::element(
 					'span',
 					[ 'id' => "nl-count-$id" ],
-					$contLang->formatNum( -(int)$this->mCurrentRow->nl_subscriber_count )
+					$this->contentLanguage->formatNum( -(int)$this->mCurrentRow->nl_subscriber_count )
 				);
 			case 'action':
 				if ( $this->mCurrentRow->nls_subscriber_id ) {
 					$title = SpecialPage::getTitleFor(
 						'Newsletter', $id . '/' . SpecialNewsletter::NEWSLETTER_UNSUBSCRIBE
 					);
-					$link = $linkRenderer->makeKnownLink( $title,
+					$link = $this->linkRenderer->makeKnownLink( $title,
 						$this->msg( 'newsletter-unsubscribe-button' )->text(),
 						[
 							'class' => 'newsletter-subscription newsletter-subscribed',
@@ -344,7 +345,7 @@ class NewsletterTablePager extends TablePager {
 					$title = SpecialPage::getTitleFor(
 						'Newsletter', $id . '/' . SpecialNewsletter::NEWSLETTER_SUBSCRIBE
 					);
-					$link = $linkRenderer->makeKnownLink(
+					$link = $this->linkRenderer->makeKnownLink(
 						$title,
 						$this->msg( 'newsletter-subscribe-button' )->text(),
 						[

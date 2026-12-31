@@ -15,7 +15,12 @@ use MediaWiki\Tests\Specials\SpecialPageTestBase;
 class SpecialNewslettersTest extends SpecialPageTestBase {
 
 	protected function newSpecialPage() {
-		return new SpecialNewsletters();
+		$services = $this->getServiceContainer();
+		return new SpecialNewsletters(
+			$services->getConnectionProvider(),
+			$services->getContentLanguage(),
+			$services->getLinkRenderer(),
+		);
 	}
 
 	public function testSpecialPageDoesNotFatal() {
