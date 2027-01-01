@@ -25,30 +25,17 @@ use MediaWiki\User\UserArray;
  */
 class NewsletterEditPage {
 
-	/** @var bool */
-	protected $createNew;
+	private readonly User $user;
+	private readonly Title $title;
+	private readonly OutputPage $out;
 
-	/** @var IContextSource */
-	protected $context;
-
-	/** @var Newsletter|null */
-	protected $newsletter;
-
-	/** @var User */
-	private $user;
-
-	/** @var Title */
-	private $title;
-
-	/** @var OutputPage */
-	private $out;
-
-	public function __construct( IContextSource $context, ?Newsletter $newsletter = null ) {
-		$this->context = $context;
+	public function __construct(
+		protected readonly IContextSource $context,
+		protected readonly ?Newsletter $newsletter = null,
+	) {
 		$this->user = $context->getUser();
 		$this->title = $context->getTitle();
 		$this->out = $context->getOutput();
-		$this->newsletter = $newsletter;
 	}
 
 	public function edit() {
@@ -56,8 +43,7 @@ class NewsletterEditPage {
 		if ( $services->getReadOnlyMode()->isReadOnly() ) {
 			throw new ReadOnlyError;
 		}
-		$this->createNew = !$this->title->exists();
-		if ( !$this->createNew ) {
+		if ( $this->title->exists() ) {
 			// A newsletter exists, lets open the edit page
 			$block = $this->user->getBlock();
 			if ( $block ) {

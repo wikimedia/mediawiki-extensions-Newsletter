@@ -23,26 +23,6 @@ class Newsletter {
 	public const NEWSLETTER_PUBLISHERS_REMOVED = 'removed';
 
 	/**
-	 * @var int
-	 */
-	private $id;
-
-	/**
-	 * @var string
-	 */
-	private $name;
-
-	/**
-	 * @var string
-	 */
-	private $description;
-
-	/**
-	 * @var int
-	 */
-	private $pageId;
-
-	/**
 	 * @var array
 	 */
 	private $publishers;
@@ -52,17 +32,12 @@ class Newsletter {
 	 */
 	private $subscribers;
 
-	/**
-	 * @param int|null $id
-	 * @param string $name
-	 * @param string $description
-	 * @param int $pageId
-	 */
-	public function __construct( $id, $name, $description, $pageId ) {
-		$this->id = (int)$id;
-		$this->name = $name;
-		$this->description = $description;
-		$this->pageId = (int)$pageId;
+	public function __construct(
+		private int $id,
+		private readonly string $name,
+		private readonly string $description,
+		private readonly int $pageId,
+	) {
 	}
 
 	/**

@@ -11,11 +11,12 @@ use MediaWiki\User\UserIdentity;
  */
 class NewsletterAgentNotification extends Notification implements AgentAware {
 
-	private UserIdentity $agent;
-
-	public function __construct( string $type, UserIdentity $agent, array $extra ) {
+	public function __construct(
+		string $type,
+		private readonly UserIdentity $agent,
+		array $extra,
+	) {
 		parent::__construct( $type, $extra );
-		$this->agent = $agent;
 	}
 
 	public function getAgent(): UserIdentity {

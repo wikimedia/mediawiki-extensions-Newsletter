@@ -17,24 +17,14 @@ use MediaWiki\User\User;
  */
 class NewsletterDataUpdate extends DataUpdate {
 
-	/** @var NewsletterContent */
-	private $content;
-	/** @var User Triggering user */
-	private $user;
-	/** @var Title */
-	private $title;
-
 	/**
-	 * @param NewsletterContent $content
-	 * @param Title $title
-	 * @param User $user
-	 *
 	 * @todo User might be wrong if triggered from template edits etc.
 	 */
-	public function __construct( NewsletterContent $content, Title $title, User $user ) {
-		$this->content = $content;
-		$this->user = $user;
-		$this->title = $title;
+	public function __construct(
+		private readonly NewsletterContent $content,
+		private readonly Title $title,
+		private readonly User $user,
+	) {
 	}
 
 	/**

@@ -10,9 +10,6 @@ use MediaWiki\Title\Title;
  */
 class NewsletterValidator {
 
-	/** @var array */
-	private $data;
-
 	/** @var string[] */
 	private const REQUIRED_DATA_ON_CREATE = [
 		'Name',
@@ -26,11 +23,9 @@ class NewsletterValidator {
 		'MainPage',
 	];
 
-	/**
-	 * @param array $fields
-	 */
-	public function __construct( array $fields ) {
-		$this->data = $fields;
+	public function __construct(
+		private readonly array $fields,
+	) {
 	}
 
 	/**
@@ -43,7 +38,7 @@ class NewsletterValidator {
 		$requiredFields = $new ? self::REQUIRED_DATA_ON_CREATE : self::REQUIRED_DATA_ON_EDIT;
 		// Check whether required fields are not empty
 		foreach ( $requiredFields as $field ) {
-			if ( !isset( $this->data[ $field ] ) || trim( $this->data[ $field ] ) === '' ) {
+			if ( !isset( $this->fields[ $field ] ) || trim( $this->fields[ $field ] ) === '' ) {
 				return Status::newFatal( 'newsletter-input-required' );
 			}
 		}
@@ -52,17 +47,17 @@ class NewsletterValidator {
 			// Prevents random nonsensical characters in newsletter names
 			// and also adds a length limit
 			// (uses Title's rules now - maybe use our own?)
-			$name = Title::makeTitleSafe( NS_MAIN, $this->data['Name'] );
+			$name = Title::makeTitleSafe( NS_MAIN, $this->fields['Name'] );
 			if ( !$name ) {
 				return Status::newFatal( 'newsletter-invalid-name' );
 			}
 		}
-		if ( strlen( $this->data['Description'] ) < 30 ) {
+		if ( strlen( $this->fields['Description'] ) < 30 ) {
 			// Should this limit be lowered?
 			return Status::newFatal( 'newsletter-create-short-description-error' );
 		}
 
-		$mainTitle = $this->data['MainPage'];
+		$mainTitle = $this->fields['MainPage'];
 		if ( !$mainTitle ) {
 			return Status::newFatal( 'newsletter-create-mainpage-error' );
 		}

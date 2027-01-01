@@ -402,10 +402,10 @@ class NewsletterDb {
 	 */
 	private function getNewsletterFromRow( $row ): Newsletter {
 		return new Newsletter(
-			$row->nl_id,
+			(int)$row->nl_id,
 			$row->nl_name,
 			$row->nl_desc,
-			$row->nl_main_page_id
+			(int)$row->nl_main_page_id
 		);
 	}
 
