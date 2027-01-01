@@ -107,6 +107,7 @@
 		"NewsletterContent": {
 			"class": "MediaWiki\\Extension\\Newsletter\\Content\\NewsletterContentHandler",
 			"services": [
+				"ConnectionProvider",
 				"LinkBatchFactory",
 				"LinkRenderer",
 				"UserFactory"

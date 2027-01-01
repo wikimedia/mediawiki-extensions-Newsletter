@@ -32,6 +32,7 @@ use MediaWiki\User\UserArray;
 use MediaWiki\User\UserFactory;
 use OOUI\ButtonGroupWidget;
 use OOUI\ButtonWidget;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 /**
  * @license GPL-2.0-or-later
@@ -47,6 +48,7 @@ class NewsletterContentHandler extends JsonContentHandler {
 
 	public function __construct(
 		string $modelId,
+		private readonly IConnectionProvider $dbProvider,
 		private readonly LinkBatchFactory $linkBatchFactory,
 		private readonly LinkRenderer $linkRenderer,
 		private readonly UserFactory $userFactory,
@@ -110,7 +112,7 @@ class NewsletterContentHandler extends JsonContentHandler {
 		// but that should be pretty rare in the context of newsletters.
 		/** @var NewsletterContent $content */
 		'@phan-var NewsletterContent $content';
-		$newsletterUpdate = new NewsletterDataUpdate( $content, $title, $user );
+		$newsletterUpdate = new NewsletterDataUpdate( $this->dbProvider, $content, $title, $user );
 		return array_merge(
 			parent::getSecondaryDataUpdates( $title, $content, $role, $slotOutput ),
 			[ $newsletterUpdate ]

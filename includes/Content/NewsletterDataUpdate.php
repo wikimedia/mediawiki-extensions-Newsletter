@@ -7,9 +7,9 @@ use MediaWiki\Extension\Newsletter\Newsletter;
 use MediaWiki\Extension\Newsletter\NewsletterStore;
 use MediaWiki\Extension\Newsletter\NewsletterValidator;
 use MediaWiki\Logger\LoggerFactory;
-use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
+use Wikimedia\Rdbms\IConnectionProvider;
 
 /**
  * @license GPL-2.0-or-later
@@ -21,6 +21,7 @@ class NewsletterDataUpdate extends DataUpdate {
 	 * @todo User might be wrong if triggered from template edits etc.
 	 */
 	public function __construct(
+		private readonly IConnectionProvider $dbProvider,
 		private readonly NewsletterContent $content,
 		private readonly Title $title,
 		private readonly User $user,
@@ -32,7 +33,7 @@ class NewsletterDataUpdate extends DataUpdate {
 	 * @return int
 	 */
 	protected function getNewslettersWithNewsletterMainPage( $newNewsletterName ) {
-		$dbr = MediaWikiServices::getInstance()->getConnectionProvider()->getReplicaDatabase();
+		$dbr = $this->dbProvider->getReplicaDatabase();
 
 		return $dbr->newSelectQueryBuilder()
 			->select( '*' )
